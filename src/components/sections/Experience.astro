@@ -1,12 +1,16 @@
 ---
 import TimelineItem from "../ui/TimelineItem.astro";
 import { experience } from "../../data/experience";
+import { useTranslations } from "../../i18n/utils";
+
+const lang = (Astro.currentLocale as 'es' | 'en') ?? 'es';
+const t = useTranslations(lang);
 ---
 
 <section id="experience" class="section">
   <div class="container">
-    <h2 class="section-title">Experience</h2>
-    <p class="section-subtitle">Where I've worked and what I've built</p>
+    <h2 class="section-title">{t('section.experience.title')}</h2>
+    <p class="section-subtitle">{t('section.experience.subtitle')}</p>
 
     <div class="timeline">
       {experience.map((item) => <TimelineItem {...item} />)}

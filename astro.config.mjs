@@ -8,4 +8,8 @@ export default defineConfig({
   build: {
     assets: '_assets',
   },
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+  },
 });

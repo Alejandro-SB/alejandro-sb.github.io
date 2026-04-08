@@ -1,4 +1,8 @@
 ---
+import { useTranslations } from '../i18n/utils';
+const lang = (Astro.currentLocale as 'es' | 'en') ?? 'es';
+const t = useTranslations(lang);
+
 const palettes = [
   { id: 'purple', label: 'Purple', c1: '#6C63FF', c2: '#FF6584' },
   { id: 'ocean',  label: 'Ocean',  c1: '#0EA5E9', c2: '#6366F1' },
@@ -38,7 +42,7 @@ const palettes = [
   </button>
 
   <div class="palette-dropdown" id="palette-dropdown" role="menu" aria-hidden="true">
-    <p class="dropdown-label">Color palette</p>
+    <p class="dropdown-label">{t('palette.label')}</p>
     <div class="palette-list">
       {palettes.map(p => (
         <button

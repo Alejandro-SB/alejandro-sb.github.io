@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import type { Skill } from "../../data/types";
+import { useTranslations } from "../../i18n/utils";
 
 interface Props {
   category: "Languages" | "Frameworks" | "Tools";
@@ -8,6 +9,15 @@ interface Props {
 }
 
 const { category, skills } = Astro.props;
+const lang = (Astro.currentLocale as 'es' | 'en') ?? 'es';
+const t = useTranslations(lang);
+
+const categoryKeyMap: Record<string, 'skills.cat.languages' | 'skills.cat.frameworks' | 'skills.cat.tools'> = {
+  Languages: 'skills.cat.languages',
+  Frameworks: 'skills.cat.frameworks',
+  Tools: 'skills.cat.tools',
+};
+const label = t(categoryKeyMap[category] ?? 'skills.cat.tools');
 
 const slugImages: Record<string, string> = {
   "C#": "/csharp.svg",
@@ -32,7 +42,7 @@ const slugImages: Record<string, string> = {
 ---
 
 <div class="group">
-  <h3 class="category">{category}</h3>
+  <h3 class="category">{label}</h3>
   <ul class="skills">
     {
       skills.map((skill) => (

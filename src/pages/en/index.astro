@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/sections/Hero.astro';
+import Projects from '../../components/sections/Projects.astro';
+import Skills from '../../components/sections/Skills.astro';
+import Experience from '../../components/sections/Experience.astro';
+import Education from '../../components/sections/Education.astro';
+import Contact from '../../components/sections/Contact.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const t = useTranslations('en');
+---
+
+<BaseLayout title={t('meta.home.title')} description={t('meta.home.description')}>
+  <Hero />
+  <Projects />
+  <Skills />
+  <Experience />
+  <Education />
+  <Contact />
+</BaseLayout>

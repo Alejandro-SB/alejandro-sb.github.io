@@ -1,20 +1,29 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import ThemeToggle from '../ThemeToggle.astro';
 import PaletteToggle from '../PaletteToggle.astro';
+import LocaleToggle from '../LocaleToggle.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const lang = (Astro.currentLocale as 'es' | 'en') ?? 'es';
+const t = useTranslations(lang);
+
+// Base path for this locale (e.g. '' for es, '/en' for en)
+const base = getRelativeLocaleUrl(lang, '/').replace(/\/$/, '');
 
 const navLinks = [
-  { href: '/#projects', label: 'Projects' },
-  { href: '/#skills',   label: 'Skills' },
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#education', label: 'Education' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/#contact', label: 'Contact' },
+  { href: `${base}/#projects`, label: t('nav.projects') },
+  { href: `${base}/#skills`,   label: t('nav.skills') },
+  { href: `${base}/#experience`, label: t('nav.experience') },
+  { href: `${base}/#education`, label: t('nav.education') },
+  { href: `${base}/blog/`,    label: t('nav.blog') },
+  { href: `${base}/#contact`, label: t('nav.contact') },
 ];
 ---
 
 <header>
   <nav class="container">
-    <a href="/" class="logo" aria-label="Alejandro SB — Home">
+    <a href={getRelativeLocaleUrl(lang, '/')} class="logo" aria-label="Alejandro SB — Home">
       <span class="logo-text">ASB</span>
     </a>
 
@@ -28,6 +37,7 @@ const navLinks = [
     </ul>
 
     <div class="nav-actions">
+      <LocaleToggle />
       <PaletteToggle />
       <ThemeToggle />
       <!-- Mobile hamburger toggle -->

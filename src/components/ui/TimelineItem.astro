@@ -1,5 +1,6 @@
 ---
 import TechPill from './TechPill.astro';
+import type { I18nString } from '../../data/types';
 
 interface Props {
   role: string;
@@ -8,7 +9,7 @@ interface Props {
   jobLocation?: string;
   startDate: string;
   endDate?: string;
-  bullets: string[];
+  bullets: I18nString[];
   techStack?: string[];
 }
 
@@ -22,6 +23,8 @@ const {
   bullets,
   techStack,
 } = Astro.props;
+
+const lang = (Astro.currentLocale as 'es' | 'en') ?? 'es';
 
 
 const formatDate = (date: string) =>
@@ -59,7 +62,7 @@ const formatDate = (date: string) =>
     </div>
 
     <ul class="bullets">
-      {bullets.map((bullet) => <li>{bullet}</li>)}
+      {bullets.map((bullet) => <li>{bullet[lang]}</li>)}
     </ul>
 
     {

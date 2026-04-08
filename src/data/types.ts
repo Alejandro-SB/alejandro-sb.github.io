@@ -10,9 +10,14 @@ export interface SiteConfig {
   siteDescription: string;
 }
 
+export interface I18nString {
+  es: string;
+  en: string;
+}
+
 export interface Project {
   title: string;
-  description: string;
+  description: I18nString;
   tags: string[];
   githubUrl?: string;
   demoUrl?: string;
@@ -53,13 +58,13 @@ export interface ExperienceItem {
   jobLocation?: string;
   startDate: string;
   endDate?: string;
-  bullets: string[];
+  bullets: I18nString[];
   techStack: Tech[];
 }
 
 export interface EducationItem {
-  degree: string;
-  field: string;
+  degree: I18nString;
+  field: I18nString;
   institution: string;
   institutionUrl?: string;
   startYear: number;

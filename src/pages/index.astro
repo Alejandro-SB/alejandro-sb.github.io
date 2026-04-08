@@ -6,10 +6,12 @@ import Skills from '../components/sections/Skills.astro';
 import Experience from '../components/sections/Experience.astro';
 import Education from '../components/sections/Education.astro';
 import Contact from '../components/sections/Contact.astro';
-import { site } from '../data/site';
+import { useTranslations } from '../i18n/utils';
+
+const t = useTranslations('es');
 ---
 
-<BaseLayout title="Home" description={site.siteDescription}>
+<BaseLayout title={t('meta.home.title')} description={t('meta.home.description')}>
   <Hero />
   <Projects />
   <Skills />

@@ -1,12 +1,16 @@
 ---
 import SkillGroup from '../ui/SkillGroup.astro';
 import { skillCategories } from '../../data/skills';
+import { useTranslations } from '../../i18n/utils';
+
+const lang = (Astro.currentLocale as 'es' | 'en') ?? 'es';
+const t = useTranslations(lang);
 ---
 
 <section id="skills" class="section" style="background-color: var(--color-bg-subtle);">
   <div class="container">
-    <h2 class="section-title">Skills</h2>
-    <p class="section-subtitle">Technologies I work with</p>
+    <h2 class="section-title">{t('section.skills.title')}</h2>
+    <p class="section-subtitle">{t('section.skills.subtitle')}</p>
 
     <div class="grid">
       {skillCategories.map(cat => (

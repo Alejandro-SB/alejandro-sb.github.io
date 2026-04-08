@@ -2,6 +2,10 @@
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import { site } from '../../data/site';
+import { useTranslations } from '../../i18n/utils';
+
+const lang = (Astro.currentLocale as 'es' | 'en') ?? 'es';
+const t = useTranslations(lang);
 ---
 
 <section id="hero" class="hero">
@@ -24,10 +28,10 @@ import { site } from '../../data/site';
 
     <!-- Text content -->
     <div class="hero-text stagger">
-      <p class="greeting animate-fade-in-up">Hi, I'm</p>
+      <p class="greeting animate-fade-in-up">{t('hero.greeting')}</p>
       <h1 class="name animate-fade-in-up">{site.name}</h1>
-      <p class="role animate-fade-in-up">{site.title}</p>
-      <p class="tagline animate-fade-in-up">{site.tagline}</p>
+      <p class="role animate-fade-in-up">{t('hero.title')}</p>
+      <p class="tagline animate-fade-in-up">{t('hero.tagline')}</p>
 
       <!-- CTAs -->
       <div class="cta-row animate-fade-in-up">
@@ -41,7 +45,7 @@ import { site } from '../../data/site';
         </Button>
         <Button href={site.resumeUrl} download="resume.pdf" variant="outline">
           <Icon iconName="download" size={18} />
-          Resume
+          {t('hero.resume')}
         </Button>
       </div>
 

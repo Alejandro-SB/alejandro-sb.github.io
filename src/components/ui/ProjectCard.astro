@@ -2,9 +2,11 @@
 import TechPill from './TechPill.astro';
 import Icon from './Icon.astro';
 
+import type { I18nString } from '../../data/types';
+
 interface Props {
   title: string;
-  description: string;
+  description: I18nString;
   tags: string[];
   githubUrl?: string;
   demoUrl?: string;
@@ -12,6 +14,7 @@ interface Props {
 }
 
 const { title, description, tags, githubUrl, demoUrl, featured } = Astro.props;
+const lang = (Astro.currentLocale as 'es' | 'en') ?? 'es';
 ---
 
 <article class={`card ${featured ? 'card--featured' : ''}`}>
@@ -35,7 +38,7 @@ const { title, description, tags, githubUrl, demoUrl, featured } = Astro.props;
       </div>
     </div>
 
-    <p class="description">{description}</p>
+    <p class="description">{description[lang]}</p>
 
     <div class="tags">
       {tags.map(tag => <TechPill tech={tag} />)}

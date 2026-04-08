@@ -1,12 +1,15 @@
 ---
 import { site } from "../../data/site";
+import { useTranslations } from '../../i18n/utils';
 const year = new Date().getFullYear();
+const lang = (Astro.currentLocale as 'es' | 'en') ?? 'es';
+const t = useTranslations(lang);
 ---
 
 <footer>
   <div class="container">
     <p class="copy">
-      &copy; {year} Alejandro SB. Built with
+      &copy; {year} Alejandro SB. {t('footer.built')}
       <a href="https://astro.build" target="_blank" rel="noopener noreferrer"
         >Astro</a
       >.

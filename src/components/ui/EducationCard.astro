@@ -1,7 +1,9 @@
 ---
+import type { I18nString } from '../../data/types';
+
 interface Props {
-  degree: string;
-  field: string;
+  degree: I18nString;
+  field: I18nString;
   institution: string;
   institutionUrl?: string;
   startYear: number;
@@ -10,6 +12,7 @@ interface Props {
 
 const { degree, field, institution, institutionUrl, startYear, endYear } =
   Astro.props;
+const lang = (Astro.currentLocale as 'es' | 'en') ?? 'es';
 ---
 
 <div class="card">
@@ -31,8 +34,8 @@ const { degree, field, institution, institutionUrl, startYear, endYear } =
       </svg>
     </div>
     <div>
-      <h3 class="degree">{degree}</h3>
-      <p class="field">{field}</p>
+      <h3 class="degree">{degree[lang]}</h3>
+      <p class="field">{field[lang]}</p>
     </div>
   </div>
 
